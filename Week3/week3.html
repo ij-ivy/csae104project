@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Notices - PEQNHS</title> 
+  <title>Campus Notices - PEQNHS</title>
   <link rel="icon" href="PEQNHS LOGO.jpg" type="image/jpeg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +11,9 @@
   <header>
     <div class="brand">
       <img src="PEQNHS LOGO.jpg" alt="PEQNHS Official Seal" class="logo">
-      <h1>President Elpidio Quirino National High School (PEQNHS), Agoo, La Union, Philippines</h1>
+      <div>
+        <h1>President Elpidio Quirino National High School (PEQNHS), Agoo, La Union, Philippines</h1>
+      </div>
     </div>
 
     <nav aria-label="Main">
@@ -24,125 +26,174 @@
   </header>
 
   <main>
-    <section id="notices">
-      <h2>Campus notices</h2>
+    <section id="notices" aria-labelledby="notices-heading">
+      <div class="section-header">
+        <h2 id="notices-heading">Campus notices</h2>
+        <p class="section-subtitle">Latest announcements, schedules, and school activities.</p>
+      </div>
 
       <div class="notices">
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-academic">Academic</span>
+            <time datetime="2026-11-23">23 November 2026</time>
+          </div>
           <h3>Library hours extended</h3>
-          <p class="meta">
-            <time datetime="2026-11-23">23 November 2026</time> · <span class="tag">Academic</span>
-          </p>
           <p>The school library stays open until 6 PM during the quarterly examination week.</p>
         </article>
 
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-event">Event</span>
+            <time datetime="2026-11-25">25 November 2026</time>
+          </div>
           <h3>Intramurals practice schedule</h3>
-          <p class="meta">
-            <time datetime="2026-11-25">25 November 2026</time> · <span class="tag">Event</span>
-          </p>
           <p>All Grade 7 to Grade 12 teams will practice at the school gymnasium every afternoon after classes.</p>
         </article>
 
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-arts">Arts</span>
+            <time datetime="2026-11-26">26 November 2026</time>
+          </div>
           <h3>Student art exhibition opens</h3>
-          <p class="meta">
-            <time datetime="2026-11-26">26 November 2026</time> · <span class="tag">Arts</span>
-          </p>
           <p>Student artwork will be displayed in the school quadrangle from Monday through Friday.</p>
         </article>
 
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-academic">Academic</span>
+            <time datetime="2026-11-28">28 November 2026</time>
+          </div>
           <h3>Science fair project registration</h3>
-          <p class="meta">
-            <time datetime="2026-11-28">28 November 2026</time> · <span class="tag">Academic</span>
-          </p>
           <p>Submit team names and project abstracts to the Science Department faculty room before Friday afternoon.</p>
         </article>
 
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-general">General</span>
+            <time datetime="2026-12-01">1 December 2026</time>
+          </div>
           <h3>Campus clean-up drive</h3>
-          <p class="meta">
-            <time datetime="2026-12-01">1 December 2026</time> · <span class="tag">General</span>
-          </p>
           <p>All student clubs and homeroom officers are invited to join the morning clean-up around the main campus grounds.</p>
         </article>
 
         <article class="notice">
+          <div class="notice-top">
+            <span class="tag tag-event">Event</span>
+            <time datetime="2026-12-03">3 December 2026</time>
+          </div>
           <h3>ICT coding club orientation</h3>
-          <p class="meta">
-            <time datetime="2026-12-03">3 December 2026</time> · <span class="tag">Event</span>
-          </p>
           <p>New and returning members will meet in Computer Laboratory 2 at 4 PM to plan upcoming web design workshops.</p>
         </article>
       </div>
     </section>
 
-    <section id="deadlines">
-      <h2>Upcoming deadlines</h2>
+    <section id="deadlines" aria-labelledby="deadlines-heading">
+      <div class="section-header">
+        <h2 id="deadlines-heading">Upcoming deadlines</h2>
+        <p class="section-subtitle">Key school dates to remember this month.</p>
+      </div>
 
-      <table>
-        <caption>Deadlines this month</caption>
-        <thead>
-          <tr>
-            <th scope="col">Activity</th>
-            <th scope="col">Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Enrolment ends</td>
-            <td>20 January</td>
-          </tr>
-          <tr>
-            <td>Programming contest registration</td>
-            <td>25 January</td>
-          </tr>
-          <tr>
-            <td>Library book return deadline</td>
-            <td>28 January</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <caption>Deadlines this month</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Enrolment ends</td>
+              <td>20 January</td>
+              <td><span class="status-pill">Upcoming</span></td>
+            </tr>
+            <tr>
+              <td>Programming contest registration</td>
+              <td>25 January</td>
+              <td><span class="status-pill">Open</span></td>
+            </tr>
+            <tr>
+              <td>Library book return deadline</td>
+              <td>28 January</td>
+              <td><span class="status-pill">Reminder</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section id="submit">
-      <h2>Post a notice</h2>
+    <section id="submit" aria-labelledby="submit-heading">
+      <div class="section-header">
+        <h2 id="submit-heading">Post a notice</h2>
+        <p class="section-subtitle">Share an announcement with students, faculty, and school clubs.</p>
+      </div>
 
       <form action="#" method="post">
-        <p>
-          <label for="title">Title</label><br>
-          <input type="text" id="title" name="title" required maxlength="100">
-        </p>
+        <div class="form-row">
+          <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Math Club General Assembly" required maxlength="100">
+          </div>
 
-        <p>
-          <label for="category">Category</label><br>
-          <select id="category" name="category">
-            <option value="academic">Academic</option>
-            <option value="event">Event</option>
-            <option value="general">General</option>
-          </select>
-        </p>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="academic">Academic</option>
+              <option value="event">Event</option>
+              <option value="arts">Arts</option>
+              <option value="general">General</option>
+            </select>
+          </div>
 
-        <p>
-          <label for="date">Date</label><br>
-          <input type="date" id="date" name="date">
-        </p>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date">
+          </div>
+        </div>
 
-        <p>
-          <label for="message">Message</label><br>
-          <textarea id="message" name="message" rows="4" required></textarea>
-        </p>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write clear details including venue, time, and instructions..." required></textarea>
+        </div>
 
-        <p>
-          <label for="email">Your email</label><br>
-          <input type="email" id="email" name="email" required>
-        </p>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" placeholder="name@peqnhs.edu.ph" required>
+        </div>
 
         <button type="submit">Post notice</button>
       </form>
     </section>
   </main>
+
+  <aside aria-label="Campus quick information">
+    <div class="aside-card">
+      <h3>Campus Quick Info</h3>
+      <ul class="info-list">
+        <li>
+          <strong>School Hours</strong>
+          <span>Monday – Friday, 7:00 AM – 5:00 PM</span>
+        </li>
+        <li>
+          <strong>Location</strong>
+          <span>Agoo, La Union, Philippines</span>
+        </li>
+        <li>
+          <strong>Computer Lab</strong>
+          <span>ICT Building, Lab 2</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="aside-card">
+      <h3>Posting Reminders</h3>
+      <p>Include exact dates, venues, and organizing clubs or offices so announcements are easy for students to follow.</p>
+    </div>
+  </aside>
 
   <footer>
     <p>President Elpidio Quirino National High School (PEQNHS), Agoo, La Union, Philippines</p>

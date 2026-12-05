@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,17 +9,25 @@
 </head>
 <body>
   <!-- 2-Second Splash Screen -->
-  <div id="splashScreen" class="splash" aria-hidden="true">
+  <div id="splashScreen" class="splash" role="dialog" aria-label="Welcome to PEQNHS Campus Notices">
     <img src="PEQNHS LOGO.jpg" alt="PEQNHS Official Seal" class="splash-logo">
+    <span class="splash-badge">OFFICIAL CAMPUS BULLETIN</span>
     <h2>President Elpidio Quirino National High School (PEQNHS)</h2>
     <p>Agoo, La Union, Philippines — Campus Notices Board</p>
+    <div class="splash-progress" aria-hidden="true">
+      <div class="splash-progress-bar"></div>
+    </div>
+    <button id="skipSplashBtn" class="splash-skip" type="button">Enter Board</button>
   </div>
 
   <header>
     <div class="header-brand">
       <div class="brand">
         <img src="PEQNHS LOGO.jpg" alt="PEQNHS Official Seal" class="logo">
-        <h1>President Elpidio Quirino National High School (PEQNHS), Agoo, La Union, Philippines</h1>
+        <div>
+          <span class="header-kicker">PEQNHS Student &amp; Faculty Portal</span>
+          <h1>President Elpidio Quirino National High School (PEQNHS), Agoo, La Union, Philippines</h1>
+        </div>
       </div>
 
       <nav aria-label="Main">
@@ -32,136 +40,220 @@
     </div>
 
     <div class="header-actions">
+      <span id="userBadge" class="user-badge" hidden></span>
+      <button id="themeToggle" type="button" aria-label="Toggle color theme">Dark</button>
       <button id="loginBtn" type="button">Log in</button>
       <button id="registerBtn" type="button">Create account</button>
     </div>
   </header>
 
   <main>
-    <section id="notices">
-      <h2>Campus notices</h2>
-
-      <div class="notice-toolbar">
-        <label for="noticeSearch">Filter notices</label>
-        <input type="search" id="noticeSearch" placeholder="Search by title, tag, or keyword...">
+    <section id="notices" aria-labelledby="noticesHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="noticesHeading">Campus notices</h2>
+          <p class="section-subtitle">Announcements, schedules, club activities, and campus updates.</p>
+        </div>
+        <span id="noticeCount" class="result-count" aria-live="polite">Showing 6 of 6 notices</span>
       </div>
 
-      <div class="notices">
-        <article class="notice">
+      <div class="notice-toolbar">
+        <div class="search-box">
+          <label for="noticeSearch">Filter notices</label>
+          <input type="search" id="noticeSearch" placeholder="Search by title, tag, or keyword...">
+        </div>
+
+        <div class="sort-box">
+          <label for="noticeSort">Sort by</label>
+          <select id="noticeSort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter notices by category">
+        <button type="button" class="filter-pill active" data-category="all">All</button>
+        <button type="button" class="filter-pill" data-category="Academic">Academic</button>
+        <button type="button" class="filter-pill" data-category="Event">Event</button>
+        <button type="button" class="filter-pill" data-category="Arts">Arts</button>
+        <button type="button" class="filter-pill" data-category="General">General</button>
+        <button type="button" class="filter-pill" data-category="Saved">Saved ★</button>
+        <button type="button" id="resetFiltersBtn" class="reset-link" hidden>Reset filters</button>
+      </div>
+
+      <div class="notices" id="noticesList">
+        <article class="notice" data-category="Academic" data-date="2026-11-23">
+          <div class="notice-top">
+            <span class="tag tag-academic">Academic</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>Library hours extended</h3>
           <p class="meta">
-            <time datetime="2026-11-23">23 November 2026</time> · <span class="tag">Academic</span>
+            <time datetime="2026-11-23">23 November 2026</time> · <span>School Library</span>
           </p>
           <p>The school library stays open until 6 PM during the quarterly examination week.</p>
         </article>
 
-        <article class="notice">
+        <article class="notice" data-category="Event" data-date="2026-11-25">
+          <div class="notice-top">
+            <span class="tag tag-event">Event</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>Intramurals practice schedule</h3>
           <p class="meta">
-            <time datetime="2026-11-25">25 November 2026</time> · <span class="tag">Event</span>
+            <time datetime="2026-11-25">25 November 2026</time> · <span>Sports Committee</span>
           </p>
           <p>All Grade 7 to Grade 12 teams will practice at the school gymnasium every afternoon after classes.</p>
         </article>
 
-        <article class="notice">
+        <article class="notice" data-category="Arts" data-date="2026-11-26">
+          <div class="notice-top">
+            <span class="tag tag-arts">Arts</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>Student art exhibition opens</h3>
           <p class="meta">
-            <time datetime="2026-11-26">26 November 2026</time> · <span class="tag">Arts</span>
+            <time datetime="2026-11-26">26 November 2026</time> · <span>Arts Guild</span>
           </p>
           <p>Student artwork will be displayed in the school quadrangle from Monday through Friday.</p>
         </article>
 
-        <article class="notice">
+        <article class="notice" data-category="Academic" data-date="2026-11-28">
+          <div class="notice-top">
+            <span class="tag tag-academic">Academic</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>Science fair project registration</h3>
           <p class="meta">
-            <time datetime="2026-11-28">28 November 2026</time> · <span class="tag">Academic</span>
+            <time datetime="2026-11-28">28 November 2026</time> · <span>Science Dept.</span>
           </p>
           <p>Submit team names and project abstracts to the Science Department faculty room before Friday afternoon.</p>
         </article>
 
-        <article class="notice">
+        <article class="notice" data-category="General" data-date="2026-12-01">
+          <div class="notice-top">
+            <span class="tag tag-general">General</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>Campus clean-up drive</h3>
           <p class="meta">
-            <time datetime="2026-12-01">1 December 2026</time> · <span class="tag">General</span>
+            <time datetime="2026-12-01">1 December 2026</time> · <span>Supreme Student Gov.</span>
           </p>
           <p>All student clubs and homeroom officers are invited to join the morning clean-up around the main campus grounds.</p>
         </article>
 
-        <article class="notice">
+        <article class="notice" data-category="Event" data-date="2026-12-03">
+          <div class="notice-top">
+            <span class="tag tag-event">Event</span>
+            <button type="button" class="pin-btn" aria-pressed="false" title="Save notice">☆ Save</button>
+          </div>
           <h3>ICT coding club orientation</h3>
           <p class="meta">
-            <time datetime="2026-12-03">3 December 2026</time> · <span class="tag">Event</span>
+            <time datetime="2026-12-03">3 December 2026</time> · <span>ICT Club</span>
           </p>
           <p>New and returning members will meet in Computer Laboratory 2 at 4 PM to plan upcoming web design workshops.</p>
         </article>
       </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p><strong>No matching notices found.</strong> Try another search term or category filter.</p>
+        <button type="button" id="emptyResetBtn" class="secondary-btn">Show all notices</button>
+      </div>
     </section>
 
-    <section id="submit">
-      <h2>Post a notice</h2>
+    <section id="submit" aria-labelledby="submitHeading">
+      <h2 id="submitHeading">Post a notice</h2>
+      <p class="section-subtitle">Share a verified announcement with PEQNHS students and faculty.</p>
 
-      <form action="#" method="post">
-        <p>
-          <label for="title">Title</label><br>
-          <input type="text" id="title" name="title" required maxlength="100">
-        </p>
+      <div id="noticeAlert" class="alert" role="status" aria-live="polite" hidden></div>
 
-        <p>
-          <label for="category">Category</label><br>
-          <select id="category" name="category">
-            <option value="academic">Academic</option>
-            <option value="event">Event</option>
-            <option value="general">General</option>
-          </select>
-        </p>
+      <form id="postNoticeForm" action="#" method="post">
+        <div class="form-grid">
+          <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Math Club General Assembly" required maxlength="100">
+          </div>
 
-        <p>
-          <label for="date">Date</label><br>
-          <input type="date" id="date" name="date">
-        </p>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="Academic">Academic</option>
+              <option value="Event">Event</option>
+              <option value="Arts">Arts</option>
+              <option value="General">General</option>
+            </select>
+          </div>
 
-        <p>
-          <label for="message">Message</label><br>
-          <textarea id="message" name="message" rows="4" required></textarea>
-        </p>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date">
+          </div>
+        </div>
 
-        <p>
-          <label for="email">Your email</label><br>
-          <input type="email" id="email" name="email" required>
-        </p>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Include schedule, venue, or registration details..." required></textarea>
+        </div>
 
-        <button type="submit">Post notice</button>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" placeholder="student.name@peqnhs.edu.ph" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Post notice</button>
+          <button type="reset" class="secondary-btn">Clear</button>
+        </div>
       </form>
     </section>
   </main>
 
   <aside>
-    <section id="deadlines">
-      <h2>Upcoming deadlines</h2>
+    <section id="deadlines" aria-labelledby="deadlinesHeading">
+      <h2 id="deadlinesHeading">Upcoming deadlines</h2>
 
-      <table>
-        <caption>Deadlines this month</caption>
-        <thead>
-          <tr>
-            <th scope="col">Activity</th>
-            <th scope="col">Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Enrolment ends</td>
-            <td>20 January</td>
-          </tr>
-          <tr>
-            <td>Programming contest registration</td>
-            <td>25 January</td>
-          </tr>
-          <tr>
-            <td>Library book return deadline</td>
-            <td>28 January</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <caption>Deadlines this month</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody id="deadlinesBody">
+            <tr>
+              <td>Enrolment ends</td>
+              <td>20 January</td>
+            </tr>
+            <tr>
+              <td>Programming contest registration</td>
+              <td>25 January</td>
+            </tr>
+            <tr>
+              <td>Library book return deadline</td>
+              <td>28 January</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form id="deadlineForm" class="mini-form" aria-label="Add a deadline">
+        <span class="mini-form-title">Add deadline reminder</span>
+        <input type="text" id="deadlineActivity" placeholder="Activity name" required maxlength="60">
+        <input type="text" id="deadlineDate" placeholder="e.g., 30 January" required maxlength="30">
+        <button type="submit" class="secondary-btn full-width">Add deadline</button>
+      </form>
+    </section>
+
+    <section class="info-card" aria-label="Campus hours">
+      <h3>Campus Quick Info</h3>
+      <ul>
+        <li><strong>School Hours:</strong> Mon–Fri, 7:00 AM – 5:00 PM</li>
+        <li><strong>Computer Lab:</strong> ICT Building, Lab 2</li>
+        <li><strong>Campus:</strong> Agoo, La Union</li>
+      </ul>
     </section>
   </aside>
 
@@ -182,25 +274,33 @@
         <button id="showCreateTab" class="tab" type="button">Create Account</button>
       </div>
 
+      <div id="authFeedback" class="alert" role="status" aria-live="polite" hidden></div>
+
       <form id="loginForm" class="auth-form">
         <label for="loginUser">Username or Email</label>
-        <input type="text" id="loginUser" required>
+        <input type="text" id="loginUser" placeholder="Enter your email or ID" required>
 
         <label for="loginPass">Password</label>
-        <input type="password" id="loginPass" required>
+        <div class="password-wrap">
+          <input type="password" id="loginPass" placeholder="Enter your password" required>
+          <button type="button" class="toggle-pass" data-target="loginPass">Show</button>
+        </div>
 
         <button type="submit">Log in</button>
       </form>
 
       <form id="createForm" class="auth-form" style="display: none;">
         <label for="createName">Full Name</label>
-        <input type="text" id="createName" required>
+        <input type="text" id="createName" placeholder="Juan Dela Cruz" required>
 
         <label for="createUser">Username or Email</label>
-        <input type="text" id="createUser" required>
+        <input type="text" id="createUser" placeholder="juan@peqnhs.edu.ph" required>
 
         <label for="createPass">Password</label>
-        <input type="password" id="createPass" required>
+        <div class="password-wrap">
+          <input type="password" id="createPass" placeholder="At least 6 characters" minlength="6" required>
+          <button type="button" class="toggle-pass" data-target="createPass">Show</button>
+        </div>
 
         <button type="submit">Create Account</button>
       </form>
